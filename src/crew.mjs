@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { checkGitStatus, checkRepoHealth, checkSonarGate } from "./checks.mjs";
@@ -9,7 +10,8 @@ import { morningReport } from "./summary.mjs";
 const execFileAsync = promisify(execFile);
 
 export function logLine(logPath, message) {
-  const line = `[${new Date().toISOString()}] ${message}`;
+  const safeMessage = String(message).replaceAll(/[\r\n]+/g, " ");
+  const line = `[${new Date().toISOString()}] ${safeMessage}`;
   console.log(line);
   if (logPath) {
     appendFileSync(logPath, `${line}\n`, "utf8");
@@ -49,7 +51,7 @@ export async function askTirion(tirionBin, repoDir, prompt, timeoutMs = 600_000)
       cwd: repoDir,
       timeout: timeoutMs,
       maxBuffer: 2 * 1024 * 1024,
-      env: { ...process.env, TIRION_HOME: process.env.TIRION_HOME ?? "/tmp/tirion-nightshift" },
+      env: { ...process.env, TIRION_HOME: process.env.TIRION_HOME ?? join(homedir(), ".tirion-nightshift") },
     });
     return { ok: true, text: stdout.trim().slice(-2000) };
   } catch (error) {
