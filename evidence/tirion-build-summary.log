@@ -1,0 +1,10 @@
+tirion: session sess_c91ff9f27713dd90
+tool: read_slice, /home/hatch/workspace/night-shift/repo/test/summary.test.mjs
+tool: write_file, src/summary.mjs
+tool: shell, npm test
+All 6 tests pass. The `src/summary.mjs` file is complete with the two required exports:
+
+- **`summarizeRun(state)`** — counts cycles, steps (`journal.length`), findings, fixes proposed, and fixes merged from the state object
+- **`morningReport(state)`** — produces a Markdown report with the heading, run ID, cycle count, findings list, fixes list (with "not merged" label), notes, and "quiet night" when there are no findings and no fixes
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 2m 52s, 3 tool calls, 2 files, openrouter/free, 50,102 input and 7,249 output tokens, $0.00, session sess_c91ff9f27713dd90
